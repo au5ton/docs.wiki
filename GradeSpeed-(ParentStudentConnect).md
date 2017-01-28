@@ -20,9 +20,13 @@ ASP.NET_SessionId=zfstv242222wat45222falfb; path=/; HttpOnly
 
 ### `POST /login.aspx`
 #### Form data
-> fw_u_n &rarr; fluff world username
+> ctl00$ContentArea$txtUserName &rarr; student username
 
-> fw_p_w &rarr; fluff world password
+> ctl00$ContentArea$txtPassword &rarr; student password
+
+> ctl00$ContentArea$btnLogin &rarr; Login
+
+> some other random form elements, not sure if necessary or not.
 
 Include Cookie data from `/` to proceed.
 
