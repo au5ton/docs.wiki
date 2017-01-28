@@ -1,7 +1,7 @@
 # Fluff World
 How HTTP'ing with fluff world works
 
-Base url: "fluff.world" or "lmoa.online"
+Base url: `fluff.world` or `lmoa.online`
 
 ## Authentication
 
