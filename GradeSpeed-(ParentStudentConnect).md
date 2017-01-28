@@ -1,4 +1,4 @@
-# GradeSpeed (for Houston ISD)
+# GradeSpeed (ParentStudentConnect)
 Houston ISD uses GradeSpeed for their students to access their grades. Other districts may use the same software, so the base URL used in the writing of this documentation is below.
 
 Base URL: `apps.houstonisd.org/ParentStudentConnect/`
