@@ -11,6 +11,7 @@ Base URL: `apps.houstonisd.org/ParentStudentConnect/`
 Empty, cookie is null
 ##### Reponse
 Status: 200 OK;
+
 `Set-Cookie` header contains session id information.
 ```
 ASP.NET_SessionId=zfstv242222wat45222falfb; path=/; HttpOnly
@@ -59,3 +60,24 @@ Status: 302 Found;
 
 `Set-Cookie` header contains valid `.ASPXAUTH` cookie and potentially others;
 `Location` header contains "/ParentStudentConnect/default.aspx", redirecting you to the home page to see your grades
+
+
+---
+
+
+### `GET /PSCHome.aspx`
+#### Situation 1
+##### Request
+Cookie is **invalid**, by whatever means, and won't present you with a home page.
+##### Reponse
+Status: 302 Found;
+
+`Location` header contains `/ParentStudentConnect/login.aspx?ReturnUrl=%2fParentStudentConnect%2fdefault.aspx` with the intent of having you login to continue.
+
+### Situation 2
+#### Request
+Cookie is **valid** from logging in previously.
+#### Reponse
+Status: 200 OK;
+
+The response headers are completely uninteresting. You're in!
