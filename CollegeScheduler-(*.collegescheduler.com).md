@@ -74,3 +74,31 @@ Authentication details not yet documented. Functionality testable with [@cougarg
   //... (2000+ more results)
 ]
 ```
+
+<hr>
+
+### Undocumented endpoints
+- Get currently enrolled data
+    - https://uh.collegescheduler.com/api/data/Fall%202019
+- Scheduling UI ?
+    - https://uh.collegescheduler.com/api/terms/Fall%202019/schedule-favorites/mine
+- Scheduling UI ?
+    - https://uh.collegescheduler.com/api/terms/Fall%202019/schedules/generate
+- Available subjects for a term
+    - https://uh.collegescheduler.com/api/terms/Fall%202019/subjects
+- Available courses for a subject for a term
+    - https://uh.collegescheduler.com/api/terms/Fall%202019/subjects/COSC/courses
+- More detailed information about a particular course (extended description, etc)
+    - https://uh.collegescheduler.com/api/terms/Fall%202019/subjects/COSC/courses/2430
+    - https://uh.collegescheduler.com/api/terms/Fall%202019/subjects/MATH/courses/4377
+- Enumerate different grouped curriculum (`Core-Communication`, `Core-Life & Physical Sciences`, `Core-Language, Philosophy & Culture`, etc)
+    - https://uh.collegescheduler.com/api/terms/Fall%202019/sectionattributes
+- List available subjects by section attribute by term
+    - https://uh.collegescheduler.com/api/terms/Fall%202019/sectionattributevalues/20/subjects
+    - https://uh.collegescheduler.com/api/terms/Fall%202019/sectionattributevalues/RECO/subjects
+- List available courses by subject, by section attribute, by term
+    - https://uh.collegescheduler.com/api/terms/Fall%202019/sectionattributevalues/RECO/subjects/MATH/courses
+- Enumerate available instructors for a term
+    - https://uh.collegescheduler.com/api/terms/Fall%202019/instructors
+- List all courses taught by an instructor for a term
+    - https://uh.collegescheduler.com/api/terms/Fall%202019/instructor/1683/courses
