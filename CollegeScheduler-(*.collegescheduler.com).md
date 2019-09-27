@@ -77,7 +77,7 @@ Authentication details not yet documented. Functionality testable with [@cougarg
 
 <hr>
 
-## `GET /api/terms/:term/subjects/: subject/courses/:course`
+## `GET /api/terms/:term/subjects/:subject/courses/:course`
 
 ### Request
 lorem ipsum
