@@ -77,6 +77,30 @@ Authentication details not yet documented. Functionality testable with [@cougarg
 
 <hr>
 
+## `GET /api/terms/:term/subjects/: subject/courses/:course`
+
+### Request
+lorem ipsum
+
+### Response
+```javascript
+{
+	"id": "COSC|2430",
+	"subjectLong": "COSC (Computer Science)",
+	"subjectShort": "COSC",
+	"subjectId": "COSC",
+	"number": "2430",
+	"topic": null,
+	"displayTitle": "2430 Programming and Data Structure",
+	"title": "Programming and Data Structure",
+	"titleLong": "COSC (Computer Science) 2430 - Programming and Data Structure",
+	"description": "Prerequisite(s): COSC 1430 and credit for or concurrent enrollment in MATH 1432 . Introduction to fundamental data structures: arrays, lists, stacks, queues, hash tables, trees; sorting and searching; graph algorithms; design, analysis, and comparison of algorithms. Correctness verification techniques such as assertions and invariants. Review program specification, unit testing, and debugging.",
+	"hasTopics": false,
+	"corequisites": "",
+	"prerequisites": ""
+}
+```
+
 ### Undocumented endpoints
 - Get currently enrolled data
     - https://uh.collegescheduler.com/api/data/Fall%202019
