@@ -13,7 +13,7 @@
   </script>
   ```
 
-## Search a school
+## Search for a school
 
 #### GraphQL Query
 ```graphql
@@ -51,7 +51,7 @@ query NewSearchSchoolsQuery(
 ```
 
 #### Response
-```graphql
+```json
 {
     "data": {
         "newSearch": {
@@ -135,5 +135,49 @@ query NewSearchSchoolsQuery(
             }
         }
     }
+}
+```
+
+## Search a school for a professor
+
+#### GraphQL Query
+```graphql
+query {
+}
+```
+
+#### GraphQL Variables
+```graphql
+{
+    "foo": "bar"
+}
+```
+
+#### Response
+```json
+{
+    "data": {}
+}
+```
+
+## Get info for a professor
+
+#### GraphQL Query
+```graphql
+query {
+}
+```
+
+#### GraphQL Variables
+```graphql
+{
+    "foo": "bar"
+}
+```
+
+#### Response
+```json
+{
+    "data": {}
 }
 ```
