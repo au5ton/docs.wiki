@@ -1,33 +1,139 @@
- **Request**
+# GraphQL Basics
 
-`GET https://www.ratemyprofessors.com/teacher/getDepartmentListFromSchool?sid=12629`
+- Endpoint: `POST https://www.ratemyprofessors.com/graphql`
 
-**Response**
+## Required Headers
+- `Authorization: Basic {KEY}`, where "{KEY}" can be found in the HTML of every page on a line such as:
 
-```json
-{"departments":[{"id":1,"name":"Accounting"},{"id":2,"name":"Agriculture"},{"id":3,"name":"Anthropology"},{"id":4,"name":"Architecture"},{"id":5,"name":"Art History"},{"id":6,"name":"Biology"},{"id":7,"name":"Business"},{"id":8,"name":"Chemistry"},{"id":9,"name":"Classics"},{"id":10,"name":"Communication"},{"id":11,"name":"Computer Science"},{"id":12,"name":"Criminal Justice"},{"id":13,"name":"Culinary Arts"},{"id":14,"name":"Design"},{"id":15,"name":"Economics"},{"id":16,"name":"Education"},{"id":17,"name":"Engineering"},{"id":18,"name":"English"},{"id":19,"name":"Ethnic Studies"},{"id":20,"name":"Film"},{"id":21,"name":"Finance"},{"id":22,"name":"Fine Arts"},{"id":23,"name":"Geography"},{"id":24,"name":"Geology"},{"id":25,"name":"Graphic Arts"},{"id":26,"name":"Health Science"},{"id":27,"name":"History"},{"id":28,"name":"Hospitality"},{"id":29,"name":"Humanities"},{"id":30,"name":"Information Science"},{"id":135,"name":"International Studies"},{"id":32,"name":"Journalism"},{"id":33,"name":"Languages"},{"id":34,"name":"Law"},{"id":35,"name":"Literature"},{"id":36,"name":"Management"},{"id":37,"name":"Marketing"},{"id":38,"name":"Mathematics"},{"id":39,"name":"Medicine"},{"id":40,"name":"Music"},{"id":41,"name":"Nursing"},{"id":42,"name":"Philosophy"},{"id":43,"name":"Physical Education"},{"id":44,"name":"Physics"},{"id":45,"name":"Political Science"},{"id":46,"name":"Psychology"},{"id":47,"name":"Religion"},{"id":48,"name":"Science"},{"id":49,"name":"Social Science"},{"id":50,"name":"Social Work"},{"id":51,"name":"Sociology"},{"id":52,"name":"Theater"},{"id":53,"name":"Women's Studies"},{"id":54,"name":"Writing"}]}
+  ```html
+  <script>
+    // ...
+    window.process = {}
+    window.process.env = {/*...*/ "REACT_APP_GRAPHQL_AUTH":"dGVzdDp0ZXN0", /*...*/};
+  </script>
+  ```
+
+## Search a school
+
+#### GraphQL Query
+```graphql
+query NewSearchSchoolsQuery(
+  $query: SchoolSearchQuery!
+) {
+  newSearch {
+    schools(query: $query) {
+      edges {
+        cursor
+        node {
+          id
+          legacyId
+          name
+          city
+          state
+        }
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+    }
+  }
+}
 ```
 
-<hr>
-
-**Request**
-
-`GET https://solr-aws-elb-production.ratemyprofessors.com//solr/rmp/select/?solrformat=true&rows=20&wt=json&q=adam&defType=edismax&qf=teacherfirstname_t%22%%225E2000+teacherlastname_t%22%%225E2000+teacherfullname_t%22%%225E2000+autosuggest&bf=pow(total_number_of_ratings_i%22%%222C1.7)&sort=score+desc&siteName=rmp&group=on&group.field=content_type_s&group.limit=20`
-
-**Response**
-
-```json
-{"responseHeader":{"status":0,"QTime":2,"params":{"solrformat":"true","rows":"20","wt":"json","q":"adam","defType":"edismax","sort":"score desc","siteName":"rmp","group":"on","group.field":"content_type_s","group.limit":"20"}},"grouped":{"content_type_s":{"matches":3819,"groups":[{"groupValue":"TEACHER","doclist":{"numFound":3819,"start":0,"docs":[{"city_state_s":"Chicago_IL","averageratingscore_rf":4.3,"pk_id":19766,"schoolcity_s":"Chicago","schoolstate_full_s":"Illinois","id":"teacher:19766","pageviews_i":3,"averagehelpfulscore_rf":4.2,"schoolcountry_s":"United States","schoolname_s":"DePaul University","status_i":1,"averagehotscore_rf":0.0,"schoolstate_s":"IL","rated_date_dt":"2019-01-22T00:00:00Z","teacherfullname_s":"Adam Hilevsky","teacherdepartment_s":"Languages","total_number_of_ratings_i":41,"visible_i":1,"content_type_s":"TEACHER","averageeasyscore_rf":2.3,"schoolid_s":"1389","teacherfirstname_t":"Adam","teacherlastname_t":"Hilevsky","averageclarityscore_rf":4.3,"schoolwebpage_s":"http://www.depaul.edu/","timestamp":"2019-04-30T00:56:59.334Z","tag_s_mv":["Participation matters","Amazing lectures","Would take again","Hilarious"],"tag_id_s_mv":["3","8","11","15"]},{"city_state_s":"Gambier_OH","averageratingscore_rf":4.77,"pk_id":76563,"schoolcity_s":"Gambier","schoolstate_full_s":"Ohio","id":"teacher:76563","pageviews_i":1,"averagehelpfulscore_rf":4.91,"schoolcountry_s":"United States","schoolname_s":"Kenyon College","status_i":1,"averagehotscore_rf":0.0,"schoolstate_s":"OH","rated_date_dt":"2016-01-12T00:00:00Z","teacherfullname_s":"Adam Serfass","teacherdepartment_s":"Literature","total_number_of_ratings_i":11,"visible_i":1,"content_type_s":"TEACHER","averageeasyscore_rf":3.18,"schoolid_s":"486","teacherfirstname_t":"Adam","teacherlastname_t":"Serfass","averageclarityscore_rf":4.64,"schoolwebpage_s":"http://www.kenyon.edu/","timestamp":"2019-04-30T00:57:10.684Z","tag_s_mv":["Skip class? You won't pass.","Expect homework","There for you"],"tag_id_s_mv":["4","14","18"]},{"city_state_s":"Reading_PA","averageratingscore_rf":3.67,"pk_id":76635,"schoolcity_s":"Reading","schoolstate_full_s":"Pennsylvania","id":"teacher:76635","pageviews_i":1,"averagehelpfulscore_rf":3.6,"schoolcountry_s":"United States","schoolname_s":"Albright College","status_i":1,"averagehotscore_rf":-7.0,"schoolstate_s":"PA","rated_date_dt":"2015-05-16T00:00:00Z","teacherfullname_s":"Adam John","teacherdepartment_s":"Languages","total_number_of_ratings_i":15,"visible_i":1,"content_type_s":"TEACHER","averageeasyscore_rf":3.4,"schoolid_s":"18","teacherfirstname_t":"Adam","teacherlastname_t":"John","averageclarityscore_rf":3.73,"schoolwebpage_s":"http://www.alb.edu/","timestamp":"2019-04-30T00:57:10.696Z","tag_s_mv":["Participation matters","Skip class? You won't pass.","Expect homework"],"tag_id_s_mv":["3","4","14"]},{"city_state_s":"Boston_MA","averageratingscore_rf":3.7,"pk_id":79206,"schoolcity_s":"Boston","schoolstate_full_s":"Massachusetts","id":"teacher:79206","pageviews_i":11,"averagehelpfulscore_rf":3.7,"schoolcountry_s":"United States","schoolname_s":"Boston University","status_i":1,"averagehotscore_rf":-13.0,"schoolstate_s":"MA","rated_date_dt":"2019-04-14T00:00:00Z","teacherfullname_s":"Adam Sweeting","teacherdepartment_s":"Humanities","total_number_of_ratings_i":38,"visible_i":1,"content_type_s":"TEACHER","averageeasyscore_rf":3.1,"schoolid_s":"124","teacherfirstname_t":"Adam","teacherlastname_t":"Sweeting","averageclarityscore_rf":3.7,"schoolwebpage_s":"http://web.bu.edu/","timestamp":"2019-04-30T00:57:11.133Z","tag_s_mv":["Would take again","Gives good feedback","Hilarious"],"tag_id_s_mv":["11","12","15"]},{"city_state_s":"Hempstead_NY","averageratingscore_rf":3.09,"pk_id":79858,"schoolcity_s":"Hempstead","schoolstate_full_s":"New York","id":"teacher:79858","pageviews_i":6,"averagehelpfulscore_rf":3.0,"schoolcountry_s":"United States","schoolname_s":"Hofstra University","status_i":1,"averagehotscore_rf":-18.0,"schoolstate_s":"NY","rated_date_dt":"2019-02-19T00:00:00Z","teacherfullname_s":"Adam Sills","teacherdepartment_s":"English","total_number_of_ratings_i":70,"visible_i":1,"content_type_s":"TEACHER","averageeasyscore_rf":4.0,"schoolid_s":"413","teacherfirstname_t":"Adam","teacherlastname_t":"Sills","averageclarityscore_rf":3.17,"schoolwebpage_s":"http://www.hofstra.edu/","timestamp":"2019-04-30T00:57:11.246Z","tag_s_mv":["Tough Grader","Get ready to read","Tests are tough","Gives good feedback","Expect homework","Hilarious"],"tag_id_s_mv":["1","2","6","12","14","15"]},{"city_state_s":"Mansfield_PA","averageratingscore_rf":3.3,"pk_id":86348,"schoolcity_s":"Mansfield","schoolstate_full_s":"Pennsylvania","id":"teacher:86348","pageviews_i":8,"averagehelpfulscore_rf":3.1,"schoolcountry_s":"United States","schoolname_s":"Mansfield University","status_i":1,"averagehotscore_rf":-14.0,"schoolstate_s":"PA","rated_date_dt":"2018-03-02T00:00:00Z","teacherfullname_s":"Adam Brennan","teacherdepartment_s":"Music","total_number_of_ratings_i":68,"visible_i":1,"content_type_s":"TEACHER","averageeasyscore_rf":3.5,"schoolid_s":"561","teacherfirstname_t":"Adam","teacherlastname_t":"Brennan","averageclarityscore_rf":3.5,"schoolwebpage_s":"http://www.mansfield.edu","timestamp":"2019-04-30T00:57:12.715Z","tag_s_mv":["Tough Grader"],"tag_id_s_mv":["1"]},{"city_state_s":"Toronto_ON","averageratingscore_rf":3.8,"pk_id":96829,"schoolcity_s":"Toronto","schoolstate_full_s":"Ontario","id":"teacher:96829","averagehelpfulscore_rf":3.7,"schoolcountry_s":"Canada","schoolname_s":"Humber College","status_i":1,"averagehotscore_rf":0.0,"schoolstate_s":"ON","rated_date_dt":"2019-03-27T00:00:00Z","teacherfullname_s":"Adam Thomas","teacherdepartment_s":"Graphic Arts","total_number_of_ratings_i":10,"visible_i":1,"content_type_s":"TEACHER","averageeasyscore_rf":1.9,"schoolid_s":"1500","teacherfirstname_t":"Adam","teacherlastname_t":"Thomas","averageclarityscore_rf":3.9,"schoolwebpage_s":"http://directory.humber.ca/","timestamp":"2019-04-30T00:57:14.529Z"},{"city_state_s":"Toronto_ON","averageratingscore_rf":4.2,"pk_id":113398,"schoolcity_s":"Toronto","schoolstate_full_s":"Ontario","id":"teacher:113398","pageviews_i":6,"averagehelpfulscore_rf":4.3,"schoolcountry_s":"Canada","schoolname_s":"Ryerson University","status_i":1,"averagehotscore_rf":-4.0,"schoolstate_s":"ON","rated_date_dt":"2019-01-10T00:00:00Z","teacherfullname_s":"Adam Eckhardt","teacherdepartment_s":"Statistics","total_number_of_ratings_i":36,"visible_i":1,"content_type_s":"TEACHER","averageeasyscore_rf":2.5,"schoolid_s":"1471","teacherfirstname_t":"Adam","teacherlastname_t":"Eckhardt","averageclarityscore_rf":4.0,"schoolwebpage_s":"http://www.ryerson.ca/","timestamp":"2019-04-30T00:57:17.725Z","tag_s_mv":["Get ready to read","Beware Of Group Projects","Clear grading criteria","Would take again","Respected by students","Lectures are long"],"tag_id_s_mv":["2","7","9","11","19","20"]},{"city_state_s":"Boston_MA","averageratingscore_rf":3.96,"pk_id":116079,"schoolcity_s":"Boston","schoolstate_full_s":"Massachusetts","id":"teacher:116079","pageviews_i":2,"averagehelpfulscore_rf":4.25,"schoolcountry_s":"United States","schoolname_s":"Northeastern University","status_i":1,"averagehotscore_rf":-1.0,"schoolstate_s":"MA","rated_date_dt":"2015-05-01T00:00:00Z","teacherfullname_s":"Adam Reeves","teacherdepartment_s":"Psychology","total_number_of_ratings_i":12,"visible_i":1,"content_type_s":"TEACHER","averageeasyscore_rf":3.33,"schoolid_s":"696","teacherfirstname_t":"Adam","teacherlastname_t":"Reeves","averageclarityscore_rf":3.67,"schoolwebpage_s":"https://www.northeastern.edu/","timestamp":"2019-04-30T00:57:18.2Z","tag_s_mv":["Skip class? You won't pass.","Would take again","Gives good feedback"],"tag_id_s_mv":["4","11","12"]},{"city_state_s":"Hartford_CT","averageratingscore_rf":4.47,"pk_id":120773,"schoolcity_s":"Hartford","schoolstate_full_s":"Connecticut","id":"teacher:120773","pageviews_i":3,"averagehelpfulscore_rf":4.33,"schoolcountry_s":"United States","schoolname_s":"Trinity College","status_i":1,"averagehotscore_rf":-6.0,"schoolstate_s":"CT","rated_date_dt":"2015-01-20T00:00:00Z","teacherfullname_s":"Adam Grossberg","teacherdepartment_s":"Economics","total_number_of_ratings_i":30,"visible_i":1,"content_type_s":"TEACHER","averageeasyscore_rf":4.23,"schoolid_s":"1030","teacherfirstname_t":"Adam","teacherlastname_t":"Grossberg","averageclarityscore_rf":4.6,"schoolwebpage_s":"http://www.trincoll.edu/Pages/default.aspx","timestamp":"2019-04-30T00:57:19.003Z"},{"city_state_s":"Boston_MA","averageratingscore_rf":2.49,"pk_id":127069,"schoolcity_s":"Boston","schoolstate_full_s":"Massachusetts","id":"teacher:127069","pageviews_i":1,"averagehelpfulscore_rf":2.86,"schoolcountry_s":"United States","schoolname_s":"Northeastern University","status_i":1,"averagehotscore_rf":-20.0,"schoolstate_s":"MA","rated_date_dt":"2011-04-27T00:00:00Z","teacherfullname_s":"Adam Ding","teacherdepartment_s":"Mathematics","total_number_of_ratings_i":37,"visible_i":1,"content_type_s":"TEACHER","averageeasyscore_rf":3.22,"schoolid_s":"696","teacherfirstname_t":"Adam","teacherlastname_t":"Ding","averageclarityscore_rf":2.11,"schoolwebpage_s":"https://www.northeastern.edu/","timestamp":"2019-04-30T00:57:20.48Z"},{"city_state_s":"Fairfield_CT","averageratingscore_rf":4.62,"pk_id":128415,"schoolcity_s":"Fairfield","schoolstate_full_s":"Connecticut","id":"teacher:128415","pageviews_i":1,"averagehelpfulscore_rf":4.71,"schoolcountry_s":"United States","schoolname_s":"Fairfield University","status_i":1,"averagehotscore_rf":0.0,"schoolstate_s":"CT","rated_date_dt":"2009-06-11T00:00:00Z","teacherfullname_s":"Adam King","teacherdepartment_s":"Computer Science","total_number_of_ratings_i":17,"visible_i":1,"content_type_s":"TEACHER","averageeasyscore_rf":2.41,"schoolid_s":"1351","teacherfirstname_t":"Adam","teacherlastname_t":"King","averageclarityscore_rf":4.53,"schoolwebpage_s":"http://www.fairfield.edu/","timestamp":"2019-04-30T00:57:20.696Z"},{"city_state_s":"Ithaca_NY","averageratingscore_rf":2.8,"pk_id":132597,"schoolcity_s":"Ithaca","schoolstate_full_s":"New York","id":"teacher:132597","pageviews_i":3,"averagehelpfulscore_rf":3.3,"schoolcountry_s":"United States","schoolname_s":"Cornell University","status_i":1,"averagehotscore_rf":-12.0,"schoolstate_s":"NY","rated_date_dt":"2018-12-10T00:00:00Z","teacherfullname_s":"Adam Bojanczyk","teacherdepartment_s":"Engineering","total_number_of_ratings_i":22,"visible_i":1,"content_type_s":"TEACHER","averageeasyscore_rf":2.8,"schoolid_s":"298","teacherfirstname_t":"Adam","teacherlastname_t":"Bojanczyk","averageclarityscore_rf":2.3,"schoolwebpage_s":"http://www.cornell.edu/","timestamp":"2019-04-30T00:57:21.463Z","tag_s_mv":["Amazing lectures","Tests? Not many","Respected by students"],"tag_id_s_mv":["8","10","19"]},{"city_state_s":"Jacksonville_IL","averageratingscore_rf":3.36,"pk_id":141671,"schoolcity_s":"Jacksonville","schoolstate_full_s":"Illinois","id":"teacher:141671","pageviews_i":1,"averagehelpfulscore_rf":3.39,"schoolcountry_s":"United States","schoolname_s":"Illinois College","status_i":1,"averagehotscore_rf":-3.0,"schoolstate_s":"IL","rated_date_dt":"2011-01-11T00:00:00Z","teacherfullname_s":"Adam Porter","teacherdepartment_s":"Theology","total_number_of_ratings_i":18,"visible_i":1,"content_type_s":"TEACHER","averageeasyscore_rf":4.06,"schoolid_s":"430","teacherfirstname_t":"Adam","teacherlastname_t":"Porter","averageclarityscore_rf":3.33,"schoolwebpage_s":"http://www.ic.edu/","timestamp":"2019-04-30T00:57:23.066Z"},{"city_state_s":"Chestertown_MD","averageratingscore_rf":3.39,"pk_id":143185,"schoolcity_s":"Chestertown","schoolstate_full_s":"Maryland","id":"teacher:143185","pageviews_i":3,"averagehelpfulscore_rf":3.33,"schoolcountry_s":"United States","schoolname_s":"Washington College","status_i":1,"averagehotscore_rf":0.0,"schoolstate_s":"MD","rated_date_dt":"2012-02-25T00:00:00Z","teacherfullname_s":"Adam Goodheart","teacherdepartment_s":"English","total_number_of_ratings_i":9,"visible_i":1,"content_type_s":"TEACHER","averageeasyscore_rf":3.67,"schoolid_s":"1142","teacherfirstname_t":"Adam","teacherlastname_t":"Goodheart","averageclarityscore_rf":3.44,"schoolwebpage_s":"http://www.washcoll.edu/","timestamp":"2019-04-30T00:57:23.786Z"},{"city_state_s":"Hamilton_NY","averageratingscore_rf":4.48,"pk_id":155121,"schoolcity_s":"Hamilton","schoolstate_full_s":"New York","id":"teacher:155121","averagehelpfulscore_rf":4.35,"schoolcountry_s":"United States","schoolname_s":"Colgate University","status_i":1,"averagehotscore_rf":0.0,"schoolstate_s":"NY","rated_date_dt":"2016-01-26T00:00:00Z","teacherfullname_s":"Adam Burnett","teacherdepartment_s":"Geography","total_number_of_ratings_i":20,"visible_i":1,"content_type_s":"TEACHER","averageeasyscore_rf":2.75,"schoolid_s":"252","teacherfirstname_t":"Adam","teacherlastname_t":"Burnett","averageclarityscore_rf":4.6,"schoolwebpage_s":"http://www.colgate.edu/","timestamp":"2019-04-30T00:57:25.795Z","tag_s_mv":["Amazing lectures","Gives good feedback","Hilarious","There for you","Respected by students"],"tag_id_s_mv":["8","12","15","18","19"]},{"city_state_s":"Boston_MA","averageratingscore_rf":3.78,"pk_id":172651,"schoolcity_s":"Boston","schoolstate_full_s":"Massachusetts","id":"teacher:172651","pageviews_i":4,"averagehelpfulscore_rf":3.64,"schoolcountry_s":"United States","schoolname_s":"Boston University","status_i":1,"averagehotscore_rf":0.0,"schoolstate_s":"MA","rated_date_dt":"2015-04-17T00:00:00Z","teacherfullname_s":"Adam Naylor","teacherdepartment_s":"Psychology","total_number_of_ratings_i":25,"visible_i":1,"content_type_s":"TEACHER","averageeasyscore_rf":2.36,"schoolid_s":"124","teacherfirstname_t":"Adam","teacherlastname_t":"Naylor","averageclarityscore_rf":3.92,"schoolwebpage_s":"http://web.bu.edu/","timestamp":"2019-04-30T00:57:29.247Z","tag_s_mv":["Amazing lectures","Clear grading criteria","Respected by students"],"tag_id_s_mv":["8","9","19"]},{"city_state_s":"Front Royal_VA","averageratingscore_rf":4.86,"pk_id":175179,"schoolcity_s":"Front Royal","schoolstate_full_s":"Virginia","id":"teacher:175179","pageviews_i":2,"averagehelpfulscore_rf":4.86,"schoolcountry_s":"United States","schoolname_s":"Christendom College","status_i":1,"averagehotscore_rf":0.0,"schoolstate_s":"VA","rated_date_dt":"2011-09-15T00:00:00Z","teacherfullname_s":"Adam Schwartz","teacherdepartment_s":"History","total_number_of_ratings_i":7,"visible_i":1,"content_type_s":"TEACHER","averageeasyscore_rf":2.71,"schoolid_s":"216","teacherfirstname_t":"Adam","teacherlastname_t":"Schwartz","averageclarityscore_rf":4.86,"schoolwebpage_s":"http://www.christendom.edu/","timestamp":"2019-04-30T00:57:29.694Z"},{"city_state_s":"Pittsburgh_PA","averageratingscore_rf":2.9,"pk_id":181960,"schoolcity_s":"Pittsburgh","schoolstate_full_s":"Pennsylvania","id":"teacher:181960","pageviews_i":2,"averagehelpfulscore_rf":3.0,"schoolcountry_s":"United States","schoolname_s":"Duquesne University","status_i":1,"averagehotscore_rf":-16.0,"schoolstate_s":"PA","rated_date_dt":"2019-04-13T00:00:00Z","teacherfullname_s":"Adam Drozdek","teacherdepartment_s":"Computer Science","total_number_of_ratings_i":25,"visible_i":1,"content_type_s":"TEACHER","averageeasyscore_rf":3.6,"schoolid_s":"1586","teacherfirstname_t":"Adam","teacherlastname_t":"Drozdek","averageclarityscore_rf":2.7,"schoolwebpage_s":"http://www.duq.edu","timestamp":"2019-04-30T00:57:31.393Z","tag_s_mv":["Skip class? You won't pass.","Tests are tough","Amazing lectures","Tests? Not many","Would take again","Expect homework","Assigns Long Papers","There for you","Respected by students"],"tag_id_s_mv":["4","6","8","10","11","14","17","18","19"]},{"city_state_s":"Garden City_NY","averageratingscore_rf":4.65,"pk_id":184808,"schoolcity_s":"Garden City","schoolstate_full_s":"New York","id":"teacher:184808","pageviews_i":2,"averagehelpfulscore_rf":4.72,"schoolcountry_s":"United States","schoolname_s":"Adelphi University","status_i":1,"averagehotscore_rf":0.0,"schoolstate_s":"NY","rated_date_dt":"2010-03-17T00:00:00Z","teacherfullname_s":"Adam McKeown","teacherdepartment_s":"English","total_number_of_ratings_i":36,"visible_i":1,"content_type_s":"TEACHER","averageeasyscore_rf":2.11,"schoolid_s":"6","teacherfirstname_t":"Adam","teacherlastname_t":"McKeown","averageclarityscore_rf":4.58,"schoolwebpage_s":"http://www.adelphi.edu/","timestamp":"2019-04-30T00:57:31.874Z"}]}}]}},"spellcheck":{"suggestions":["adam",{"numFound":1,"startOffset":0,"endOffset":4,"suggestion":[" Adam"]}]}}
+#### GraphQL Variables
+```graphql
+{
+    "query": {
+        "text": "University of Houston"
+    }
+}
 ```
 
-<hr>
-
-**Request**
-
-`GET https://solr-aws-elb-production.ratemyprofessors.com//solr/rmp/select/?solrformat=true&rows=20&wt=json&json.wrf=noCB&callback=noCB&q=John++AND+schoolid_s:1003&defType=edismax&qf=teacherfirstname_t^2000+teacherlastname_t^2000+teacherfullname_t^2000+autosuggest&bf=pow(total_number_of_ratings_i,2.1)&sort=total_number_of_ratings_i+desc&siteName=rmp&rows=20&start=0&fl=pk_id+teacherfirstname_t+teacherlastname_t+total_number_of_ratings_i+averageratingscore_rf+schoolid_s&fq=`
-
-```json
-noCB({"responseHeader":{"status":0,"QTime":3,"params":{"solrformat":"true","rows":["20","20"],"wt":"json","json.wrf":"noCB","callback":"noCB","q":"John  AND schoolid_s:1003","defType":"edismax","qf":"teacherfirstname_t^2000 teacherlastname_t^2000 teacherfullname_t^2000 autosuggest","bf":"pow(total_number_of_ratings_i,2.1)","sort":"total_number_of_ratings_i desc","siteName":"rmp","start":"0","fl":"pk_id teacherfirstname_t teacherlastname_t total_number_of_ratings_i averageratingscore_rf schoolid_s","fq":""}},"response":{"numFound":72,"start":0,"docs":[{"averageratingscore_rf":4.1,"pk_id":2009704,"total_number_of_ratings_i":80,"schoolid_s":"1003","teacherfirstname_t":"Maya","teacherlastname_t":"Johnson"},{"averageratingscore_rf":3.7,"pk_id":1962338,"total_number_of_ratings_i":76,"schoolid_s":"1003","teacherfirstname_t":"Richard","teacherlastname_t":"Johnson"},{"averageratingscore_rf":3.5,"pk_id":1260404,"total_number_of_ratings_i":54,"schoolid_s":"1003","teacherfirstname_t":"John","teacherlastname_t":"Lenihan"},{"averageratingscore_rf":4.9,"pk_id":2269683,"total_number_of_ratings_i":40,"schoolid_s":"1003","teacherfirstname_t":"John","teacherlastname_t":"Mason"},{"averageratingscore_rf":3.79,"pk_id":84713,"total_number_of_ratings_i":36,"schoolid_s":"1003","teacherfirstname_t":"Carol","teacherlastname_t":"Johnson"},{"averageratingscore_rf":3.3,"pk_id":1944393,"total_number_of_ratings_i":28,"schoolid_s":"1003","teacherfirstname_t":"John","teacherlastname_t":"Penson"},{"averageratingscore_rf":3.8,"pk_id":1945067,"total_number_of_ratings_i":23,"schoolid_s":"1003","teacherfirstname_t":"Larry ","teacherlastname_t":"Johnson "},{"averageratingscore_rf":3.4,"pk_id":2457703,"total_number_of_ratings_i":22,"schoolid_s":"1003","teacherfirstname_t":"John","teacherlastname_t":"Griffin"},{"averageratingscore_rf":2.8,"pk_id":1976129,"total_number_of_ratings_i":20,"schoolid_s":"1003","teacherfirstname_t":"John","teacherlastname_t":"Haglund"},{"averageratingscore_rf":2.3,"pk_id":1854945,"total_number_of_ratings_i":19,"schoolid_s":"1003","teacherfirstname_t":"Eason","teacherlastname_t":"John"},{"averageratingscore_rf":4.8,"pk_id":1939159,"total_number_of_ratings_i":19,"schoolid_s":"1003","teacherfirstname_t":"John","teacherlastname_t":"Kainer"},{"averageratingscore_rf":3.4,"pk_id":209096,"total_number_of_ratings_i":16,"schoolid_s":"1003","teacherfirstname_t":"John","teacherlastname_t":"Norton"},{"averageratingscore_rf":4.5,"pk_id":2167563,"total_number_of_ratings_i":15,"schoolid_s":"1003","teacherfirstname_t":"John","teacherlastname_t":"Lauermann"},{"averageratingscore_rf":3.3,"pk_id":973407,"total_number_of_ratings_i":14,"schoolid_s":"1003","teacherfirstname_t":"John","teacherlastname_t":"Tyler"},{"averageratingscore_rf":4.8,"pk_id":2143806,"total_number_of_ratings_i":13,"schoolid_s":"1003","teacherfirstname_t":"John","teacherlastname_t":"Robertson"},{"averageratingscore_rf":4.6,"pk_id":657890,"total_number_of_ratings_i":12,"schoolid_s":"1003","teacherfirstname_t":"John","teacherlastname_t":"Siebert"},{"averageratingscore_rf":1.9,"pk_id":2181152,"total_number_of_ratings_i":11,"schoolid_s":"1003","teacherfirstname_t":"John","teacherlastname_t":"Moore"},{"averageratingscore_rf":1.11,"pk_id":1902435,"total_number_of_ratings_i":9,"schoolid_s":"1003","teacherfirstname_t":"John","teacherlastname_t":"Hanson"},{"averageratingscore_rf":3.78,"pk_id":2151867,"total_number_of_ratings_i":9,"schoolid_s":"1003","teacherfirstname_t":"John","teacherlastname_t":"Nichols"},{"averageratingscore_rf":4.69,"pk_id":898089,"total_number_of_ratings_i":8,"schoolid_s":"1003","teacherfirstname_t":"John","teacherlastname_t":"McDermott"}]},"spellcheck":{"suggestions":["John",{"numFound":1,"startOffset":0,"endOffset":4,"suggestion":[" John"]}]}})
+#### Response
+```graphql
+{
+    "data": {
+        "newSearch": {
+            "schools": {
+                "edges": [
+                    {
+                        "cursor": "YXJyYXljb25uZWN0aW9uOjA=",
+                        "node": {
+                            "city": "Houston",
+                            "id": "U2Nob29sLTExMDk=",
+                            "legacyId": 1109,
+                            "name": "University of Houston",
+                            "state": "TX"
+                        }
+                    },
+                    {
+                        "cursor": "YXJyYXljb25uZWN0aW9uOjE=",
+                        "node": {
+                            "city": "Houston",
+                            "id": "U2Nob29sLTQxMzQ=",
+                            "legacyId": 4134,
+                            "name": "University of Houston Downtown",
+                            "state": "TX"
+                        }
+                    },
+                    {
+                        "cursor": "YXJyYXljb25uZWN0aW9uOjI=",
+                        "node": {
+                            "city": "Victoria",
+                            "id": "U2Nob29sLTQ1OTg=",
+                            "legacyId": 4598,
+                            "name": "University of Houston Victoria",
+                            "state": "TX"
+                        }
+                    },
+                    {
+                        "cursor": "YXJyYXljb25uZWN0aW9uOjM=",
+                        "node": {
+                            "city": "Katy",
+                            "id": "U2Nob29sLTE3NjU2",
+                            "legacyId": 17656,
+                            "name": "University of Houston - Katy",
+                            "state": "TX"
+                        }
+                    },
+                    {
+                        "cursor": "YXJyYXljb25uZWN0aW9uOjQ=",
+                        "node": {
+                            "city": "Houston",
+                            "id": "U2Nob29sLTQzMTk=",
+                            "legacyId": 4319,
+                            "name": "University of Houston - Clear Lake",
+                            "state": "TX"
+                        }
+                    },
+                    {
+                        "cursor": "YXJyYXljb25uZWN0aW9uOjU=",
+                        "node": {
+                            "city": "Austin",
+                            "id": "U2Nob29sLTE4MDYw",
+                            "legacyId": 18060,
+                            "name": "University of Houston at Austin",
+                            "state": "TX"
+                        }
+                    },
+                    {
+                        "cursor": "YXJyYXljb25uZWN0aW9uOjY=",
+                        "node": {
+                            "city": "Sugarland",
+                            "id": "U2Nob29sLTE4MTcw",
+                            "legacyId": 18170,
+                            "name": "University of Houston College of Nursing",
+                            "state": "TX"
+                        }
+                    }
+                ],
+                "pageInfo": {
+                    "endCursor": "YXJyYXljb25uZWN0aW9uOjY=",
+                    "hasNextPage": false
+                }
+            }
+        }
+    }
+}
 ```
-
-**Response**
